@@ -20,7 +20,6 @@ h1, h2, h3, h4, h5, h6 {
   min-height: 100vh;
 }
 
-/* Scrollbar customization */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -39,7 +38,6 @@ h1, h2, h3, h4, h5, h6 {
   background: #64748b;
 }
 
-/* Custom animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -55,16 +53,14 @@ h1, h2, h3, h4, h5, h6 {
   animation: fadeIn 0.3s ease-out;
 }
 
-/* Kanban columns */
 .kanban-column {
   min-height: 400px;
   max-height: calc(100vh - 300px);
   overflow-y: auto;
 }
 
-/* Card hover effects */
 .chamado-card {
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .chamado-card:hover {

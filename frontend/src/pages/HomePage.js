@@ -34,11 +34,9 @@ const HomePage = () => {
     setLoading(true);
 
     try {
-      // Criar chamado
       const response = await axios.post(`${API}/chamados`, formData);
       const chamado = response.data;
 
-      // Upload foto se existir
       if (foto) {
         const formDataFile = new FormData();
         formDataFile.append('file', foto);
@@ -47,7 +45,6 @@ const HomePage = () => {
 
       toast.success(`Chamado #${chamado.numero_chamado} criado com sucesso!`);
       
-      // Limpar formulário
       setFormData({
         nome_solicitante: '',
         localidade: '',
@@ -56,6 +53,7 @@ const HomePage = () => {
         urgencia: ''
       });
       setFoto(null);
+      document.getElementById('foto').value = '';
     } catch (error) {
       toast.error('Erro ao criar chamado. Tente novamente.');
     } finally {
@@ -73,7 +71,6 @@ const HomePage = () => {
       const response = await axios.get(`${API}/chamados/numero/${numeroBusca}`);
       setChamadoEncontrado(response.data);
       
-      // Verificar se já tem avaliação
       const avaliacoes = await axios.get(`${API}/avaliacoes`);
       const temAvaliacao = avaliacoes.data.some(a => a.chamado_id === response.data.id);
       if (temAvaliacao) {
@@ -121,7 +118,6 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800">
-      {/* Header */}
       <header className="bg-blue-950/50 backdrop-blur-sm border-b border-blue-800/50">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
@@ -141,7 +137,6 @@ const HomePage = () => {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="container mx-auto px-4 py-8 max-w-4xl">
         <Tabs defaultValue="abrir" className="w-full">
           <TabsList className="grid w-full grid-cols-2 bg-blue-900/50 mb-8">
@@ -161,7 +156,6 @@ const HomePage = () => {
             </TabsTrigger>
           </TabsList>
 
-          {/* Abrir Chamado */}
           <TabsContent value="abrir">
             <Card className="bg-white/95 backdrop-blur border-blue-800/20">
               <CardHeader>
@@ -275,7 +269,6 @@ const HomePage = () => {
             </Card>
           </TabsContent>
 
-          {/* Acompanhar Chamado */}
           <TabsContent value="acompanhar">
             <Card className="bg-white/95 backdrop-blur border-blue-800/20">
               <CardHeader>
@@ -356,7 +349,6 @@ const HomePage = () => {
                       )}
                     </div>
 
-                    {/* Avaliação */}
                     {chamadoEncontrado.status === 'Finalizado' && !chamadoEncontrado.jaAvaliado && (
                       <Card className="bg-gradient-to-br from-yellow-50 to-amber-50 border-yellow-200">
                         <CardHeader>
@@ -370,7 +362,8 @@ const HomePage = () => {
                                 key={star}
                                 data-testid={`star-${star}`}
                                 onClick={() => setAvaliacao({...avaliacao, estrelas: star})}
-                                className="text-3xl transition-all hover:scale-110"
+                                className="text-3xl hover:scale-110"
+                                style={{transition: 'transform 0.2s ease'}}
                               >
                                 {star <= avaliacao.estrelas ? '⭐' : '☆'}
                               </button>
@@ -408,7 +401,6 @@ const HomePage = () => {
         </Tabs>
       </main>
 
-      {/* Footer */}
       <footer className="bg-blue-950/50 backdrop-blur-sm border-t border-blue-800/50 py-4 mt-12">
         <div className="container mx-auto px-4 text-center text-white/70 text-sm">
           Criado por Everton Carlos

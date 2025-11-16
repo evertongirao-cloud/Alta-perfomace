@@ -349,7 +349,7 @@ const HomePage = () => {
                     </div>
 
                     {chamadoEncontrado.status === 'Finalizado' && !chamadoEncontrado.jaAvaliado && (
-                      <Card className="bg-gradient-to-br from-yellow-50 to-amber-50 border-yellow-200">
+                      <Card className="bg-blue-50 border-blue-200">
                         <CardHeader>
                           <CardTitle className="text-lg text-blue-950">Avalie o Serviço</CardTitle>
                           <CardDescription>Como foi o atendimento?</CardDescription>
@@ -378,7 +378,7 @@ const HomePage = () => {
                           <Button 
                             onClick={enviarAvaliacao}
                             data-testid="btn-enviar-avaliacao"
-                            className="w-full bg-yellow-400 hover:bg-yellow-500 text-blue-950"
+                            className="w-full bg-blue-900 hover:bg-blue-800 text-white"
                           >
                             Enviar Avaliação
                           </Button>

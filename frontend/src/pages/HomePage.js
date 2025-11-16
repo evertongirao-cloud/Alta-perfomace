@@ -269,7 +269,7 @@ const HomePage = () => {
           </TabsContent>
 
           <TabsContent value="acompanhar">
-            <Card className="bg-white/95 backdrop-blur border-blue-800/20">
+            <Card className="bg-white border-gray-200 shadow-sm">
               <CardHeader>
                 <CardTitle className="text-2xl text-blue-950">Acompanhar Chamado</CardTitle>
                 <CardDescription>Digite o número do chamado para acompanhar o status</CardDescription>

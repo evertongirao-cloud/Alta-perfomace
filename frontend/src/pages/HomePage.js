@@ -286,7 +286,7 @@ const HomePage = () => {
                   <Button 
                     onClick={buscarChamado}
                     data-testid="btn-buscar-chamado"
-                    className="bg-yellow-400 hover:bg-yellow-500 text-blue-950"
+                    className="bg-blue-900 hover:bg-blue-800 text-white"
                   >
                     <Search className="w-4 h-4 mr-2" />
                     Buscar

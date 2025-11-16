@@ -34,22 +34,22 @@ const LoginPage = ({ setIsAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <Button
           variant="ghost"
           onClick={() => navigate('/')}
-          className="text-white hover:text-yellow-400 mb-4"
+          className="text-blue-950 hover:text-blue-800 mb-4"
           data-testid="btn-voltar"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Voltar
         </Button>
 
-        <Card className="bg-white/95 backdrop-blur border-blue-800/20">
+        <Card className="bg-white border-gray-200 shadow-lg">
           <CardHeader className="text-center">
-            <div className="w-16 h-16 bg-yellow-400 rounded-lg flex items-center justify-center mx-auto mb-4">
-              <Wrench className="w-10 h-10 text-blue-950" />
+            <div className="w-16 h-16 bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <Wrench className="w-10 h-10 text-yellow-400" />
             </div>
             <CardTitle className="text-2xl text-blue-950">Painel Administrativo</CardTitle>
             <CardDescription>Entre com suas credenciais</CardDescription>

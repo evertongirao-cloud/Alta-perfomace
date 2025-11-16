@@ -259,7 +259,7 @@ const HomePage = () => {
                     type="submit" 
                     disabled={loading}
                     data-testid="btn-enviar-chamado"
-                    className="w-full bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-semibold py-6 text-lg"
+                    className="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-6 text-lg"
                   >
                     {loading ? 'Enviando...' : 'Enviar Chamado'}
                   </Button>

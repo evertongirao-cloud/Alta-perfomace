@@ -117,19 +117,18 @@ const HomePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800">
-      <header className="bg-blue-950/50 backdrop-blur-sm border-b border-blue-800/50">
+    <div className="min-h-screen bg-gray-50">
+      <header className="bg-white border-b border-gray-200 shadow-sm">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center">
-              <Wrench className="w-6 h-6 text-blue-950" />
+            <div className="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center">
+              <Wrench className="w-6 h-6 text-yellow-400" />
             </div>
-            <h1 className="text-xl md:text-2xl font-bold text-white">Sistema de Manutenção</h1>
+            <h1 className="text-xl md:text-2xl font-bold text-blue-950">Sistema de Manutenção</h1>
           </div>
           <Button 
             onClick={() => navigate('/login')} 
-            variant="outline"
-            className="bg-transparent border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-blue-950"
+            className="bg-blue-900 hover:bg-blue-800 text-white"
             data-testid="btn-login"
           >
             Painel Admin

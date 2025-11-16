@@ -400,8 +400,8 @@ const HomePage = () => {
         </Tabs>
       </main>
 
-      <footer className="bg-blue-950/50 backdrop-blur-sm border-t border-blue-800/50 py-4 mt-12">
-        <div className="container mx-auto px-4 text-center text-white/70 text-sm">
+      <footer className="bg-white border-t border-gray-200 py-4 mt-12">
+        <div className="container mx-auto px-4 text-center text-gray-600 text-sm">
           Criado por Everton Carlos
         </div>
       </footer>

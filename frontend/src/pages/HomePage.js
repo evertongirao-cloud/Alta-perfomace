@@ -138,17 +138,17 @@ const HomePage = () => {
 
       <main className="container mx-auto px-4 py-8 max-w-4xl">
         <Tabs defaultValue="abrir" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 bg-blue-900/50 mb-8">
+          <TabsList className="grid w-full grid-cols-2 bg-white border border-gray-200 mb-8">
             <TabsTrigger 
               value="abrir" 
-              className="data-[state=active]:bg-yellow-400 data-[state=active]:text-blue-950"
+              className="data-[state=active]:bg-blue-900 data-[state=active]:text-white"
               data-testid="tab-abrir-chamado"
             >
               Abrir Chamado
             </TabsTrigger>
             <TabsTrigger 
               value="acompanhar" 
-              className="data-[state=active]:bg-yellow-400 data-[state=active]:text-blue-950"
+              className="data-[state=active]:bg-blue-900 data-[state=active]:text-white"
               data-testid="tab-acompanhar-chamado"
             >
               Acompanhar Chamado

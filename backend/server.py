@@ -509,6 +509,69 @@ async def relatorio_por_responsavel(current_user: str = Depends(get_current_user
     
     return relatorio
 
+
+@api_router.get("/relatorios/por-responsavel")
+async def relatorio_por_responsavel(current_user: str = Depends(get_current_user)):
+    # Buscar todos os chamados em execução
+    chamados_execucao = await db.chamados.find(
+        {"status": "Em Execução"},
+        {"_id": 0}
+    ).to_list(1000)
+    
+    # Buscar todos os responsáveis
+    responsaveis = await db.responsaveis.find({}, {"_id": 0}).to_list(1000)
+    
+    # Organizar por responsável
+    relatorio = []
+    responsaveis_map = {r['id']: r for r in responsaveis}
+    
+    # Agrupar chamados por responsável
+    por_responsavel = {}
+    for chamado in chamados_execucao:
+        resp_id = chamado.get('responsavel_id')
+        if resp_id:
+            if resp_id not in por_responsavel:
+                por_responsavel[resp_id] = []
+            por_responsavel[resp_id].append(chamado)
+    
+    # Criar relatório
+    for resp_id, chamados in por_responsavel.items():
+        responsavel = responsaveis_map.get(resp_id, {})
+        relatorio.append({
+            "responsavel_id": resp_id,
+            "responsavel_nome": responsavel.get('nome', 'Desconhecido'),
+            "responsavel_email": responsavel.get('email', ''),
+            "responsavel_telefone": responsavel.get('telefone', ''),
+            "total_chamados": len(chamados),
+            "chamados": chamados
+        })
+    
+    # Adicionar responsáveis sem chamados
+    for resp in responsaveis:
+        if resp['id'] not in por_responsavel:
+            relatorio.append({
+                "responsavel_id": resp['id'],
+                "responsavel_nome": resp['nome'],
+                "responsavel_email": resp.get('email', ''),
+                "responsavel_telefone": resp.get('telefone', ''),
+                "total_chamados": 0,
+                "chamados": []
+            })
+    
+    # Chamados em execução sem responsável
+    sem_responsavel = [c for c in chamados_execucao if not c.get('responsavel_id')]
+    if sem_responsavel:
+        relatorio.append({
+            "responsavel_id": None,
+            "responsavel_nome": "Sem Responsável",
+            "responsavel_email": "",
+            "responsavel_telefone": "",
+            "total_chamados": len(sem_responsavel),
+            "chamados": sem_responsavel
+        })
+    
+    return relatorio
+
 # ==================== INIT DATA ====================
 
 @app.on_event("startup")
